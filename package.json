@@ -1,0 +1,21 @@
+{
+  "name": "sic-escrow-gemini",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gemini CLI extension: one agent hires and pays another through SIC escrow on Base.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node demo/run.mjs",
+    "live": "node demo/live-read.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "sic-escrow-mcp": "0.1.0",
+    "viem": "^2.38.0"
+  }
+}

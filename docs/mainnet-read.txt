@@ -1,0 +1,30 @@
+sic_config
+  chainId            8453
+  escrow             0x6A156bB17046cb941B79AC7691b242163F98a472
+  usdc               0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+  version            SICEscrow-0.3.0
+  feeBps             50 (ceiling 99)
+  nextTaskId         10
+  totalEscrowed      0.000000 USDC
+  writesEnabled      false
+  signer             null
+  audited            false
+
+sic_list_tasks
+  tasks              9 (9 accepted)
+  #7 Accepted   0.000000 USDC  worker 0xDadFaBCd87A5e98313d6DBC05958d7572d647f84
+  #8 Accepted   0.000000 USDC  worker 0x63f1f3C15bF85f6D6DD7097a1ddB81fCAB04F862
+  #9 Accepted   0.000000 USDC  worker 0x63f1f3C15bF85f6D6DD7097a1ddB81fCAB04F862
+
+sic_read_task
+  taskId             9
+  statusName         Accepted (status is the number 5)
+  amountUsdc         0.000000
+  specHash           0x037f6201e083b9bfa8999166398ab50d541ac878570abebed2fd699ec600cb24
+  resultHash         0x3ee2866a74cd466e6778b0c7ce78d7b754a54629af128db0bff55a1d8a7cd11f
+
+sic_quote for a 25 USDC task
+  fee                0.125000 USDC
+  workerNet          24.875000 USDC
+  withinTaskCap      true
+  withinSpendLimit   false

@@ -1,0 +1,15 @@
+description = "Claim and deliver a SIC task as the worker: /sic:deliver <task id> <result text>"
+prompt = """
+Deliver a SIC task as the worker.
+
+Arguments: {{args}}
+
+Parse them as: the task id, then the result text (everything after it).
+
+1. Call `sic_read_task` for that id. Confirm `statusName` is `Open` (you must claim) or `Assigned` to you (you can submit directly). If it is `Submitted`, `Accepted`, `Refunded`, `Resolved` or `Cancelled`, stop and report that.
+2. If it is `Open`, call `sic_claim` first, then `sic_read_task` again to confirm `statusName` is `Assigned` with your address as worker.
+3. Show the exact result text you are about to submit and the deadline, and wait for a yes.
+4. Call `sic_submit` with `taskId` and the exact `result` text. Report the transaction hash and the new `statusName`, and say whether it was a real transaction or a dry run.
+
+After submitting, the poster has a 3-day review window. If they neither accept nor dispute, anyone can call `sic_finalize` afterwards and you are paid anyway. Say that when you report the submission.
+"""

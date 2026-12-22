@@ -1,0 +1,63 @@
+SIC escrow x Gemini CLI - local two-agent demo
+=============================================
+
+Extension   gemini-extension.json (mcpServers.sic)
+SIC source  siccfo/sic-escrow @ 834b12d (in .cache/sic-escrow)
+Chain       Anvil 31337 at http://127.0.0.1:18545
+Escrow      0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+USDC        0x5FbDB2315678afecb367f032d93F642f64180aa3 (MockUSDC, 6 decimals)
+Poster      0x90F79bf6EB2c4f870365E785982E1f101E93b906
+Worker      0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+Treasury    0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (0.50% fee recipient)
+Server      local install of sic-escrow-mcp@0.1.0 (the manifest's entry, with this run's env)
+
+MCP surface  15 tools: sic_accept, sic_assign_worker, sic_cancel, sic_claim, sic_config, sic_dispute, sic_finalize, sic_list_tasks, sic_post_task, sic_preview_resolve, sic_quote, sic_read_task, sic_refund, sic_resolve, sic_submit
+    PASS  tool count from tools/list: 15
+
+Start balances  poster 10000 USDC | worker 0 USDC | treasury 0 USDC | escrow 0 USDC
+
+ 1. poster: sic_quote for a 1 USDC task
+    fee 0.005000 USDC, worker net 0.995000 USDC, within the server spend limit: true
+    PASS  quoted worker net for 1 USDC: 0.995000
+
+ 2. poster: sic_post_task with worker set (atomic post-and-assign)
+    task 1, tx 0xcd71a832ec4bad926a361695c91527f5ec02af64e535a0f1360c4786d2f91bb2
+    PASS  task A was a real transaction, not a dry run: false
+
+ 3. worker: sic_read_task
+    statusName Assigned (status 2), amount 1.000000 USDC
+    PASS  task A status after the atomic hire: Assigned
+    PASS  task A worker is the worker session: 0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+
+ 4. worker: sic_submit
+    tx 0x01a7ca42fa65ec202688abc3dcdae61cb0d75e0ef205a476d282107a919758ea, statusName now Submitted
+
+ 5. poster: sic_accept
+    tx 0x35238bf2b20b98041db45f204e68123e2d2bd5227941864131ab0000d46742bb, statusName now Accepted
+    PASS  task A status after accept: Accepted
+
+ 6. poster: sic_post_task with no worker (open task)
+    task 2, tx 0x23050b6592828a75009832f9cdef7e9c9d9d6398a93352b71f3c7e39ce08fd50
+
+ 7. worker: sic_claim
+    tx 0x57be9eb3797d83b6babfc0ee25f12cd02c0381c308fc1c80c3c723bfb1f01eb5, statusName now Assigned
+    PASS  task B status after claim: Assigned
+
+ 8. worker: sic_submit, then poster: sic_accept
+    PASS  task B status after accept: Accepted
+
+ 9. balances read with a raw eth_call
+
+    account     before                after                 delta
+    poster      10000 USDC            9998.5 USDC           -1.5 USDC
+    worker      0 USDC                1.4925 USDC           +1.4925 USDC
+    treasury    0 USDC                0.0075 USDC           +0.0075 USDC
+    escrow      0 USDC                0 USDC                0 USDC
+    PASS  poster paid 1.5 USDC total: 1500000
+    PASS  worker received 1.4925 USDC net: 1492500
+    PASS  treasury received 0.0075 USDC fee: 7500
+    PASS  escrow holds nothing after settlement: 0
+    PASS  nextTaskId advanced to 3: 3
+    PASS  totalEscrowed back to zero: 0
+
+Result: PASS - 14/14 checks

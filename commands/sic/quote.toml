@@ -1,0 +1,6 @@
+description = "Quote the SIC fee and the worker's net payout for an amount in USDC."
+prompt = """
+Quote a SIC task for {{args}}.
+
+Treat the argument as a USDC amount (for example `5` or `0.25`). Call `sic_quote` with it as `amountUsdc`. Report the gross amount, the protocol fee, the worker's net payout, whether it fits the on-chain per-task cap, and whether it fits the server's spend limit. Change nothing and send nothing.
+"""

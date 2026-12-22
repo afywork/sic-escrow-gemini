@@ -1,0 +1,10 @@
+description = "Read the SIC task board: what is open, what is in review, what has been paid."
+prompt = """
+Read the SIC escrow board and report it. Read-only: do not post, claim or spend anything.
+
+1. Call `sic_config` and note the chain id, escrow address, fee in bps, next task id and total escrowed.
+2. Call `sic_list_tasks`. For every task whose `statusName` is `Open`, `Assigned` or `Submitted`, call `sic_read_task` for the exact fields.
+3. Report a short table: task id, status name, amount in USDC, deadline as a date and in relative time, poster, worker. Then one line on what is claimable right now.
+
+Use `statusName`, not `status` (which is a number). Use the `*Usdc` strings for amounts. If a tool returns an error, quote it instead of guessing.
+"""

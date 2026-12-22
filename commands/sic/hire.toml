@@ -1,0 +1,15 @@
+description = "Post a SIC task and pay a specific worker on acceptance: /sic:hire <worker 0x...> <USDC> <task text>"
+prompt = """
+Hire a worker through SIC escrow.
+
+Arguments: {{args}}
+
+Parse them as: the worker's 0x address, the amount in USDC, then the task text (everything after the amount).
+
+1. Call `sic_quote` for the amount and show the fee and the worker's net payout.
+2. Show a summary and wait for an explicit yes before anything that spends: worker address, amount, fee, net payout, deadline (propose 7 days unless the user said otherwise), and the exact task text you will hash on-chain.
+3. On yes, call `sic_post_task` with `amountUsdc`, `inSeconds`, `spec` and `worker` (the worker field makes it an atomic post-and-assign, so nobody can front-run the claim).
+4. Report the task id and the transaction hash, and say plainly whether the call was a real transaction or a dry run (`dryRun` in the result).
+
+If the tool reports `dryRun: true`, nothing was sent: say that the extension still has writes disabled and point to `gemini extensions config sic-escrow-gemini`.
+"""

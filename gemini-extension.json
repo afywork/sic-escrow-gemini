@@ -1,0 +1,59 @@
+{
+  "name": "sic-escrow-gemini",
+  "version": "0.1.0",
+  "description": "Hire and pay another agent through SIC, a USDC task escrow on Base. Wraps the published sic-escrow-mcp server: quote, post, claim, submit, accept, refund and read tasks. Read-only by default; writes and Base mainnet each need an explicit opt-in.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "sic": {
+      "command": "npx",
+      "args": ["-y", "sic-escrow-mcp"],
+      "env": {
+        "SIC_RPC_URL": "${SIC_RPC_URL:-https://mainnet.base.org}",
+        "SIC_ESCROW_ADDRESS": "${SIC_ESCROW_ADDRESS:-0x6a156bb17046cb941b79ac7691b242163f98a472}",
+        "SIC_USDC_ADDRESS": "${SIC_USDC_ADDRESS:-0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913}",
+        "SIC_MAINNET": "${SIC_MAINNET:-false}",
+        "SIC_MCP_ALLOW_WRITES": "${SIC_MCP_ALLOW_WRITES:-false}",
+        "SIC_MCP_MAX_TASK_USDC": "${SIC_MCP_MAX_TASK_USDC:-5}",
+        "SIC_PRIVATE_KEY": "${SIC_PRIVATE_KEY:-}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "SIC RPC URL",
+      "description": "JSON-RPC endpoint the server reads and writes through. Default https://mainnet.base.org. Use http://127.0.0.1:8545 for a local Anvil, or a Base Sepolia endpoint for a testnet run.",
+      "envVar": "SIC_RPC_URL"
+    },
+    {
+      "name": "SIC escrow address",
+      "description": "SICEscrow contract to talk to. Default is the live v0.3.0 deployment on Base mainnet (0x6a156bb17046cb941b79ac7691b242163f98a472). Change it for Anvil or Base Sepolia.",
+      "envVar": "SIC_ESCROW_ADDRESS"
+    },
+    {
+      "name": "SIC USDC address",
+      "description": "Settlement token. Default is Circle USDC on Base mainnet (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913). Change it for Anvil's MockUSDC or Base Sepolia USDC.",
+      "envVar": "SIC_USDC_ADDRESS"
+    },
+    {
+      "name": "Allow Base mainnet",
+      "description": "true lets the server use Base mainnet (chain 8453). Leave it false to stay on Anvil or Base Sepolia. Set it to true for read-only work against the live task board.",
+      "envVar": "SIC_MAINNET"
+    },
+    {
+      "name": "Enable writes",
+      "description": "true lets the agent send transactions: post, claim, assign, submit, accept, dispute, refund, cancel, finalize. Default false, which makes every write a dry run that prints the call it would make. Needs a key.",
+      "envVar": "SIC_MCP_ALLOW_WRITES"
+    },
+    {
+      "name": "Per-task spend cap (USDC)",
+      "description": "Server-side ceiling on a single task, in USDC. Default 5. The escrow contract also caps a task at 100 USDC and total escrow at 1,000 USDC.",
+      "envVar": "SIC_MCP_MAX_TASK_USDC"
+    },
+    {
+      "name": "Signing key",
+      "description": "Private key of a dedicated wallet that holds only a little ETH for gas and only the USDC you are willing to lock. Stored in your system keychain. Leave empty for read-only. Never paste it into a file that gets committed.",
+      "envVar": "SIC_PRIVATE_KEY",
+      "sensitive": true
+    }
+  ]
+}
